@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Browse and book trusted local service providers">
+    <title>Dashboard | LocalServ</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="bg-animated"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-custom fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="/"><i class="bi bi-geo-alt-fill"></i> SERVICENOW</a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navMenu">
+                <ul class="navbar-nav ms-auto align-items-center gap-2">
+                    <li class="nav-item"><a class="nav-link" href="/"><i class="bi bi-house-fill me-1"></i> Home</a>
+                    </li>
+                    <li class="nav-item"><a class="nav-link active" href="/dashboard"><i
+                                class="bi bi-grid-fill me-1"></i> Dashboard</a></li>
+                    <li class="nav-item"><a class="btn btn-outline-glow btn-sm px-4" href="/"><i
+                                class="bi bi-box-arrow-left me-1"></i> Logout</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Header -->
+    <div class="dashboard-header fade-up">
+        <h1>Available <span class="gradient-text">Service Providers</span></h1>
+        <p>Browse trusted professionals and book services instantly</p>
+        <div class="search-bar">
+            <i class="bi bi-search"></i>
+            <input type="text" id="searchInput" placeholder="Search by name, service, or location..."
+                onkeyup="filterCards()">
+        </div>
+    </div>
+
+    <!-- Provider Cards Grid -->
+    <div class="container pb-5">
+        <div class="row g-4" id="providerGrid">
+            {% for provider in providers %}
+            <div class="col-lg-4 col-md-6 fade-up fade-up-delay-{{ loop.index % 5 + 1 }} provider-col"
+                data-name="{{ provider[1]|lower }}" data-service="{{ provider[6]|lower }}"
+                data-location="{{ provider[9]|lower }}">
+                <div class="provider-card">
+                    <div class="card-img-wrap">
+                        {% if provider[6] == 'Plumber' %}
+                        <img src="{{ url_for('static', filename='images/plumber.jpg') }}" alt="Plumber Service">
+                        {% elif provider[6] == 'Electrician' %}
+                        <img src="{{ url_for('static', filename='images/electrician.jpg') }}" alt="Electrician Service">
+                        {% elif provider[6] == 'Tutor' %}
+                        <img src="{{ url_for('static', filename='images/tutor.jpg') }}" alt="Tutor Service">
+                        {% elif provider[6] == 'Carpenter' %}
+                        <img src="{{ url_for('static', filename='images/carpenter.jpg') }}" alt="Carpenter Service">
+                        {% elif provider[6] == 'Mechanic' %}
+                        <img src="{{ url_for('static', filename='images/mechanic.jpg') }}" alt="Mechanic Service">
+                        {% else %}
+                        <img src="{{ url_for('static', filename='images/plumber.jpg') }}" alt="Service">
+                        {% endif %}
+                        <span class="service-badge">{{ provider[6] }}</span>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="provider-name">{{ provider[1] }}</h5>
+
+                        <div class="info-row">
+                            <i class="bi bi-star-fill" style="color:var(--gold);"></i>
+                            <span class="rating-stars">
+                                {% set rating = provider[8]|float %}
+                                {% for i in range(rating|int) %}★{% endfor %}{% if rating % 1 != 0 %}½{% endif %}
+                            </span>
+                            <span style="color:var(--gold);font-weight:600;">{{ provider[8] }}</span>
+                        </div>
+
+                        <div class="info-row">
+                            <i class="bi bi-telephone-fill"></i>
+                            <span>{{ provider[5] }}</span>
+                        </div>
+
+                        <div class="info-row">
+                            <i class="bi bi-geo-alt-fill"></i>
+                            <span>{{ provider[9] }}</span>
+                        </div>
+
+                        <div class="charges">₹{{ provider[7] }}</div>
+
+                        <a href="/book/{{ provider[1] }}/{{ provider[6] }}" class="btn-book"
+                            style="display:block;text-align:center;text-decoration:none;">
+                            <i class="bi bi-calendar-check me-2"></i>Book Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p class="mb-0">&copy; 2026 <strong>LocalServ</strong> — Local Services Finder. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Search/Filter Script -->
+    <script>
+        function filterCards() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const cards = document.querySelectorAll('.provider-col');
+            cards.forEach(card => {
+                const name = card.getAttribute('data-name');
+                const service = card.getAttribute('data-service');
+                const location = card.getAttribute('data-location');
+                if (name.includes(query) || service.includes(query) || location.includes(query)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+
+</html>

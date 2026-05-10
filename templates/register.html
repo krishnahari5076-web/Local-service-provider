@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Register as a local service provider on LocalServ">
+    <title>Provider Registration | LocalServ</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="bg-animated"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-custom fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="/"><i class="bi bi-geo-alt-fill"></i> SERVICENOW</a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navMenu">
+                <ul class="navbar-nav ms-auto align-items-center gap-2">
+                    <li class="nav-item"><a class="nav-link" href="/"><i class="bi bi-house-fill me-1"></i> Home</a>
+                    </li>
+                    <li class="nav-item"><a class="nav-link active" href="/register"><i
+                                class="bi bi-person-plus-fill me-1"></i> Register</a></li>
+                    <li class="nav-item"><a class="btn btn-glow btn-sm px-4" href="/login"><i
+                                class="bi bi-box-arrow-in-right me-1"></i> Login</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages() %}
+    {% if messages %}
+    {% for msg in messages %}
+    <div class="flash-msg">
+        <div class="alert alert-info alert-dismissible fade show"
+            style="background:var(--dark-card);border:1px solid var(--primary);color:#fff;">
+            <i class="bi bi-info-circle me-2"></i>{{ msg }}
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert"></button>
+        </div>
+    </div>
+    {% endfor %}
+    {% endif %}
+    {% endwith %}
+
+    <!-- Registration Form -->
+    <div class="page-form-wrapper">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-7 col-md-9">
+                    <div class="glass-card fade-up">
+                        <div class="text-center mb-3">
+                            <div
+                                style="width:65px;height:65px;border-radius:50%;background:var(--gradient-1);display:flex;align-items:center;justify-content:center;margin:0 auto 15px;">
+                                <i class="bi bi-person-plus-fill" style="font-size:1.8rem;color:#fff;"></i>
+                            </div>
+                        </div>
+                        <h2 class="form-title">Provider Registration</h2>
+                        <p class="form-subtitle">Join our platform and start getting customers today</p>
+
+                        <form action="/register" method="POST" id="registerForm">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-floating-custom">
+                                        <i class="bi bi-person-fill form-icon"></i>
+                                        <input type="text" name="name" placeholder="Full Name" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating-custom">
+                                        <i class="bi bi-envelope-fill form-icon"></i>
+                                        <input type="email" name="email" placeholder="Email Address" required>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-floating-custom">
+                                        <i class="bi bi-lock-fill form-icon"></i>
+                                        <input type="password" name="password" placeholder="Password" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating-custom">
+                                        <i class="bi bi-telephone-fill form-icon"></i>
+                                        <input type="tel" name="phone" placeholder="Phone Number" required>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-floating-custom">
+                                        <i class="bi bi-briefcase-fill form-icon"></i>
+                                        <select name="service_type" required>
+                                            <option value="" disabled selected>Select Service</option>
+                                            <option value="Plumber">🔧 Plumber</option>
+                                            <option value="Electrician">⚡ Electrician</option>
+                                            <option value="Tutor">📚 Tutor</option>
+                                            <option value="Carpenter">🪚 Carpenter</option>
+                                            <option value="Mechanic">🔩 Mechanic</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating-custom">
+                                        <i class="bi bi-currency-rupee form-icon"></i>
+                                        <input type="number" name="charges" placeholder="Charges (₹)" required>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-floating-custom">
+                                        <i class="bi bi-star-fill form-icon"></i>
+                                        <select name="rating" required>
+                                            <option value="" disabled selected>Your Rating</option>
+                                            <option value="5.0">⭐ 5.0 - Excellent</option>
+                                            <option value="4.5">⭐ 4.5 - Very Good</option>
+                                            <option value="4.0">⭐ 4.0 - Good</option>
+                                            <option value="3.5">⭐ 3.5 - Above Average</option>
+                                            <option value="3.0">⭐ 3.0 - Average</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating-custom">
+                                        <i class="bi bi-geo-alt-fill form-icon"></i>
+                                        <input type="text" name="location" placeholder="Location (City)" required>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-glow w-100 mt-3" id="registerBtn">
+                                <i class="bi bi-check-circle me-2"></i>Register Now
+                            </button>
+                        </form>
+
+                        <p class="text-center mt-4" style="color:var(--text-muted);font-size:0.9rem;">
+                            Already registered? <a href="/login" style="color:var(--primary);font-weight:600;">Login
+                                here</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p class="mb-0">&copy; 2026 <strong>LocalServ</strong> — Local Services Finder. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
